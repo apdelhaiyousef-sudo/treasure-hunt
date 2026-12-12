@@ -1,0 +1,46 @@
+Treasure Hunt for Android 1.0 - build notes
+===========================================
+
+Package:  com.yousef.treasurehunt
+Version:  1.0 (versionCode 1)
+minSdk 21 (Android 5.0), targetSdk 34
+No permissions. No dependencies beyond the Android framework.
+Licence: GPL v3 (inherited from Treasure Hunt, (c) 2004 Munawar Bizri).
+
+Sound assets
+------------
+The 55 WAV files in assets/sounds come from Treasure Hunt's bin/Debug/sounds, converted with:
+  ffmpeg -i <name>.wav -ac 1 -ar 22050 -c:a pcm_s16le assets/sounds/<name>.wav
+(and won.mp3 the same way). They are mixed positionally at runtime by Mixer.java.
+
+Toolchain
+---------
+JDK 17 for javac; Android build-tools 34.0.0 (aapt2, d8, zipalign, apksigner);
+platform android-34 android.jar. No Gradle, no AndroidX.
+
+Build and sign
+--------------
+  ./build.sh
+  export KS_PASS="<store password from KEYSTORE-README.txt in the Drive build folder>"
+  apksigner sign --ks elena-release.jks --ks-key-alias elena \
+      --ks-pass env:KS_PASS --key-pass env:KS_PASS --min-sdk-version 21 \
+      --v1-signing-enabled true --v2-signing-enabled true --v3-signing-enabled true \
+      --out TreasureHunt-1.0.apk out/aligned.apk
+
+Code map
+--------
+core/Grid.java        the lab: rooms, corridors, doors, line of sight, BFS paths
+core/Guard.java       guard state (patrol, chase, dead) and Brutus
+core/Weapon.java      the five weapons
+core/Player.java      health, weapons owned, reloading
+core/World.java       the mission: guards, pickups, combat, occlusion, what is spoken
+core/Mixer.java       positional stereo mixing with distance and wall occlusion
+core/GestureController.java  touch state machine
+AudioEngine, Speaker  AudioTrack thread, text to speech with ducking
+GameView, MainActivity  play surface, menus, settings, credits
+
+Known gaps
+----------
+Not run on a phone or emulator (none available in the build environment), so AudioTrack
+buffer size, TTS availability and real touch feel are unverified. The simulation, map,
+gestures and mixer are covered by test/CoreTests.java.

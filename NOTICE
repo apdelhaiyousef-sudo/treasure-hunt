@@ -1,0 +1,29 @@
+Treasure Hunt for Android
+=========================
+
+This is a modified version of Treasure Hunt, an audio game for blind and visually
+impaired players.
+
+  Original work: Treasure Hunt
+  Copyright 2004 Munawar Bizri
+  https://github.com/munawarb/Treasure-Hunt
+  Licence: GNU General Public License, version 3
+
+Taken from that project:
+  - every sound recording: the pistol, the sword, the poison needles, the laser, the
+    remote missile, the guards' footsteps, grunts, gunshots and deaths, Brutus's voice,
+    the doors, the alarm, the pickups, the end-of-mission sounds
+  - the game concept: Brutus's underground lab, the cloning experiment, the guards,
+    the boss and the weapon set
+
+Changes in this Android port (GPL v3 section 5 requires this notice):
+  - keyboard input replaced by touch gestures
+  - new Android engine and a new software mixer with continuous positional panning,
+    distance filtering and wall occlusion
+  - English spoken interface, spoken tutorial, spoken status reports
+  - the scripted Windows mission rebuilt as one lab with a boss and escalating missions
+  - audio converted from the original WAV and MP3 files to 16-bit PCM at 22050 Hz mono
+
+The complete corresponding source for this build is this repository. The GPL v3 text is
+in LICENSE and is shipped inside the app as assets/COPYING, with the same attribution
+shown in the app's Licence and credits screen.
